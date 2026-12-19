@@ -11,9 +11,8 @@
 <a href="https://github.com/muhammad-fiaz/rover-bootloader/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/muhammad-fiaz/rover-bootloader/ci.yml?branch=main&label=CI" alt="CI"></a>
 <a href="https://github.com/muhammad-fiaz/rover-bootloader/actions/workflows/github-code-scanning/codeql"><img src="https://github.com/muhammad-fiaz/rover-bootloader/actions/workflows/github-code-scanning/codeql/badge.svg" alt="CodeQL"></a>
 <img src="https://img.shields.io/badge/platforms-x86__64--uefi%20%7C%20aarch64--uefi%20%7C%20i686--uefi-blue" alt="Supported Platforms">
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/github.com/muhammad-fiaz/rover-bootloader/"><img alt="Hits" src="https://hits.sh/github.com/muhammad-fiaz/rover-bootloader.svg"/></a>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 <p><em>Modern UEFI Bootloader Built in Rust.</em></p>
 
@@ -22,7 +21,7 @@
 `rover-bootloader` is a modern, modular, and high-assurance UEFI bootloader built in Rust. It provides reliable firmware resource discovery, display configuration, kernel image loading, safe boot services termination, and clean execution handoff across modern processor architectures.
 
 > [!TIP]
-> If you build with `rover-bootloader`, make sure give it a star ⭐ on Github!
+> If you build with `rover-bootloader`, make sure give it a star on Github!
 
 ---
 
@@ -62,10 +61,10 @@
 
 | Architecture | Target Triple | Supported |
 |---|---|:---:|
-| **x86_64 (64-bit)** | `x86_64-unknown-uefi` | ✅ |
-| **AArch64 (ARM64)** | `aarch64-unknown-uefi` | ✅ |
-| **x86 (32-bit)** | `i686-unknown-uefi` | ✅ |
-| **Host Test Runner** | `x86_64-pc-windows-msvc` / `x86_64-unknown-linux-gnu` | ✅ |
+| **x86_64 (64-bit)** | `x86_64-unknown-uefi` | |
+| **AArch64 (ARM64)** | `aarch64-unknown-uefi` | |
+| **x86 (32-bit)** | `i686-unknown-uefi` | |
+| **Host Test Runner** | `x86_64-pc-windows-msvc` / `x86_64-unknown-linux-gnu` | |
 
 ### Cross-Compilation
 
@@ -101,16 +100,16 @@ default = 0
 timeout = 5
 
 entry "Rover OS Primary" {
-    kernel = /boot/kernel.elf
-    initrd = /boot/initrd.img
-    cmdline = console=tty0 root=/dev/sda1
-    resolution = 1920x1080
-    sha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+ kernel = /boot/kernel.elf
+ initrd = /boot/initrd.img
+ cmdline = console=tty0 root=/dev/sda1
+ resolution = 1920x1080
+ sha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 }
 
 entry "Rover OS Fallback" {
-    kernel = /boot/rescue.elf
-    cmdline = single
+ kernel = /boot/rescue.elf
+ cmdline = single
 }
 ```
 
@@ -237,12 +236,12 @@ rover-bootloader/
 │       ├── secure_boot.rs      # UEFI SecureBoot variable detection
 │       └── sha256.rs           # Native FIPS 180-4 SHA-256 implementation
 └── tests/                      # Comprehensive unit and integration test suite
-    ├── config_tests.rs         # Configuration parser unit tests
-    ├── crypto_tests.rs         # SHA-256 test vector validation
-    ├── elf_parser_tests.rs     # ELF64 parsing, bounds validation, loading, and truncation rejection
-    ├── path_tests.rs           # Path conversion and overflow protection tests
-    ├── pe_parser_tests.rs      # PE32+ and PE32 parsing and rejection tests
-    └── protocol_tests.rs       # Memory map parsing, coalescing, and protocol structure tests
+ ├── config_tests.rs # Configuration parser unit tests
+ ├── crypto_tests.rs # SHA-256 test vector validation
+ ├── elf_parser_tests.rs # ELF64 parsing, bounds validation, loading, and truncation rejection
+ ├── path_tests.rs # Path conversion and overflow protection tests
+ ├── pe_parser_tests.rs # PE32+ and PE32 parsing and rejection tests
+ └── protocol_tests.rs # Memory map parsing, coalescing, and protocol structure tests
 ```
 
 </details>
@@ -269,3 +268,7 @@ Contributions are welcome! Please refer to the [CONTRIBUTING.md](https://github.
 ## License
 
 This project is licensed under the **Apache License 2.0** (`Apache-2.0`) - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
